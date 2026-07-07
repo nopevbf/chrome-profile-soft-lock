@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chrome Profile Soft Lock</title>
+  <link rel="stylesheet" href="lock.css" />
+</head>
+<body>
+  <div class="lock-container">
+    <div class="lock-icon">🔒</div>
+    <h1>Profile Terkunci</h1>
+    <p id="subtitle">Masukkan PIN untuk melanjutkan browsing.</p>
+
+    <form id="lock-form" autocomplete="off">
+      <input
+        type="password"
+        id="pin-input"
+        placeholder="Masukkan PIN"
+        inputmode="numeric"
+        autofocus
+      />
+      <button type="submit" id="submit-btn">Unlock</button>
+    </form>
+
+    <p id="error-msg" class="error hidden"></p>
+    <p id="attempts-msg" class="attempts hidden"></p>
+
+    <button id="quick-options-btn" type="button" class="link-btn">
+      <span aria-hidden="true">⚙</span> Ganti PIN
+    </button>
+
+    <div id="setup-hint" class="hidden">
+      <p>PIN belum dikonfigurasi untuk profile ini.</p>
+      <button id="open-options-btn" type="button">Buka Halaman Setup PIN</button>
+    </div>
+  </div>
+  <script src="lock.js"></script>
+</body>
+</html>

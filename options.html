@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soft Lock - Pengaturan PIN</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="options-container">
+    <h1>Chrome Profile Soft Lock</h1>
+    <p class="subtitle">Pengaturan PIN untuk soft lock browsing session di profile ini.</p>
+
+    <div id="pin-status-badge" class="status-badge hidden"></div>
+
+    <section id="setup-section" class="hidden">
+      <h2>Setup PIN Baru</h2>
+      <form id="setup-form">
+        <label>
+          PIN Baru
+          <input type="password" id="setup-pin" inputmode="numeric" minlength="4" required />
+        </label>
+        <label>
+          Konfirmasi PIN
+          <input type="password" id="setup-pin-confirm" inputmode="numeric" minlength="4" required />
+        </label>
+        <button type="submit">Simpan PIN</button>
+      </form>
+    </section>
+
+    <section id="change-section" class="hidden">
+      <h2>Ganti PIN</h2>
+      <p class="hint">PIN sudah pernah diatur sebelumnya. Masukkan PIN lama untuk mengonfirmasi identitas, lalu atur PIN baru.</p>
+      <form id="change-form">
+        <label>
+          PIN Lama
+          <input type="password" id="old-pin" inputmode="numeric" required />
+        </label>
+        <label>
+          PIN Baru
+          <input type="password" id="new-pin" inputmode="numeric" minlength="4" required />
+        </label>
+        <label>
+          Konfirmasi PIN Baru
+          <input type="password" id="new-pin-confirm" inputmode="numeric" minlength="4" required />
+        </label>
+        <button type="submit">Update PIN</button>
+      </form>
+    </section>
+
+    <p id="status-msg" class="hidden"></p>
+
+    <hr />
+    <p class="disclaimer">
+      <strong>Catatan:</strong> Ini adalah <em>soft lock</em> untuk privasi personal, bukan
+      pengaman tingkat OS. Extension ini tidak mencegah pengguna lain menonaktifkan/menghapus
+      extension ini, dan tidak mengunci halaman internal Chrome (chrome://settings,
+      chrome://extensions, chrome://profile-picker, dsb).
+    </p>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>
